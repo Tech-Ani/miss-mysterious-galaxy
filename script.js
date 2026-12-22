@@ -407,7 +407,7 @@ function animateSolarSystem() {
   if (!document.getElementById('page4').classList.contains('active')) return;
 
   cameraAngle += (cameraTargetAngle - cameraAngle) * .06;
-  const distance = window.innerWidth < 700 ? 38 : 31;
+  const distance = window.innerWidth < 700 ? 42 : 38;
   camera.position.set(
     Math.sin(cameraAngle) * distance,
     window.innerWidth < 700 ? 18 : 15,
