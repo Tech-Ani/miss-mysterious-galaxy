@@ -1,94 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#050711" />
-  <title>Miss Mysterious — A Little Universe</title>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Miss Mysterious ✦</title>
+
+  <link rel="stylesheet" href="styles.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
+
 <body>
-  <canvas id="starfield" aria-hidden="true"></canvas>
-  <div class="nebula nebula-one"></div><div class="nebula nebula-two"></div>
-  <header class="topbar">
-    <a class="wordmark" href="#page-1">M<span>✦</span>M</a>
-    <div class="page-counter"><span id="current-page">01</span><i></i>05</div>
+
+  <canvas id="galaxy"></canvas>
+
+  <header>
+    <div class="logo">MISS MYSTERIOUS</div>
+    <div id="pageNumber">01 / 04</div>
   </header>
 
   <main>
-    <section class="story-page active" id="page-1" data-page="1">
-      <div class="eyebrow reveal">A LITTLE SOMETHING FOR YOU</div>
-      <h1 class="hero-title reveal delay-1">Hey, <em>Miss Mysterious</em><span class="period">.</span></h1>
-      <p class="lead reveal delay-2">I made something for you.<br>But you have to promise not to laugh at my efforts.</p>
-      <button class="primary-btn reveal delay-3" data-next>Okay, show me <span>↗</span></button>
-      <div class="bottom-note reveal delay-3">A small story beneath an endless sky</div>
+
+    <!-- PAGE 1 -->
+    <section class="page active" id="page1">
+
+      <p class="subtitle">A LITTLE SOMETHING FOR YOU</p>
+
+      <h1>
+        Hey, <em>Miss Mysterious.</em>
+      </h1>
+
+      <p>
+        I made something for you.<br>
+        But you have to promise not to laugh
+        at my efforts.
+      </p>
+
+      <button onclick="nextPage()">
+        Okay, show me →
+      </button>
+
     </section>
 
-    <section class="story-page" id="page-2" data-page="2">
-      <div class="eyebrow">A DATE I REMEMBER</div>
-      <div class="date-mark">25 <span>·</span> MARCH</div>
-      <h2>One tea. One evening.<br><em>One unforgettable memory.</em></h2>
-      <div class="story-copy">
-        <p>Do you remember 25th March?</p>
-        <p>One tea. One evening. And one girl I still can't quite figure out.</p>
-        <p>That's why I call you <em>Miss Mysterious</em>.</p>
-        <p>You walked in as a stranger, and somehow became one of my favourite thoughts.</p>
-      </div>
-      <button class="primary-btn" data-next>And then? <span>↗</span></button>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="page2">
+
+      <p class="subtitle">A DATE I REMEMBER</p>
+
+      <h1>25 MARCH</h1>
+
+      <h2>One tea. One evening.</h2>
+
+      <p>
+        Do you remember 25th March?
+
+        One tea. One evening. And one girl
+        I still can't quite figure out.
+
+        That's why I call you Miss Mysterious.
+
+        You walked in as a stranger,
+        and became my favourite thought.
+      </p>
+
+      <button onclick="nextPage()">
+        And then? →
+      </button>
+
     </section>
 
-    <section class="story-page" id="page-3" data-page="3">
-      <div class="eyebrow">BEFORE THE SURPRISE</div>
-      <div class="small-orbit" aria-hidden="true"><span></span></div>
-      <h2>So... one little question<br><em>for you.</em></h2>
-      <p class="lead">Will you go on a second tea date with me?</p>
-      <div class="answer-row">
-        <button class="primary-btn yes-btn" id="yes-btn">YES <span>✦</span></button>
-        <button class="quiet-btn" id="no-btn">NO</button>
-      </div>
-      <p class="answer-message" id="answer-message" aria-live="polite">No pressure. Your answer is yours, always.</p>
+
+    <!-- PAGE 3 -->
+    <section class="page" id="page3">
+
+      <p class="subtitle">TODAY IS YOUR DAY</p>
+
+      <h1>Happy Birthday,</h1>
+
+      <h2><em>Miss Mysterious.</em></h2>
+
+      <p>
+        You are still a mystery to me,
+        but a truly lovely one.
+
+        Here's to more laughter,
+        more conversations,
+        more adventures and many more cups of tea.
+      </p>
+
+      <button onclick="nextPage()">
+        Explore our universe →
+      </button>
+
     </section>
 
-    <section class="story-page" id="page-4" data-page="4">
-      <div class="eyebrow">TODAY IS YOUR DAY</div>
-      <div class="birthday-spark" aria-hidden="true">✦</div>
-      <h2 class="birthday-title">Happy Birthday,<br><em>Miss Mysterious.</em></h2>
-      <p class="lead">You are still a mystery to me,<br>but a truly lovely one.</p>
-      <div class="letter">
-        Here's to more laughter, more conversations, more little adventures, and perhaps more cups of tea. I hope this new year brings you beautiful things, unexpected joy, and every reason to smile.
+
+    <!-- PAGE 4 -->
+    <section class="page" id="page4">
+
+      <p class="subtitle">OUR LITTLE UNIVERSE</p>
+
+      <h1>Explore the Cosmos</h1>
+
+      <div id="solar-system"></div>
+
+      <div id="planet-info">
+        <h2 id="planet-name"></h2>
+        <p id="planet-description"></p>
+
+        <button onclick="resumeSolarSystem()">
+          Back to Solar System
+        </button>
       </div>
-      <div class="signature">— Your Tea Partner</div>
-      <button class="primary-btn" data-next>See our memories <span>↗</span></button>
-      <button class="music-toggle" id="music-toggle" aria-label="Toggle background music">♫ <span>Music: off</span></button>
-      <audio id="background-music" loop></audio>
-      <p class="music-hint">Add your licensed music file as <code>assets/music.mp3</code> to enable the music button.</p>
+
+      <h2>Our Memories</h2>
+
+      <div class="photo-gallery">
+
+        <img src="assets/photos/photo-01.jpg">
+        <img src="assets/photos/photo-02.jpg">
+        <img src="assets/photos/photo-03.jpg">
+        <img src="assets/photos/photo-04.jpg">
+        <img src="assets/photos/photo-05.jpg">
+        <img src="assets/photos/photo-06.jpg">
+
+      </div>
+
+      <h2 class="final-message">
+        Some moments deserve to stay forever.
+      </h2>
+
     </section>
 
-    <section class="story-page memories-page" id="page-5" data-page="5">
-      <div class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</div>
-      <h2>Our <em>little universe.</em></h2>
-      <p class="gallery-intro">A few moments worth keeping close.</p>
-      <div class="photo-wall" id="photo-wall">
-        <figure class="polaroid tilt-left"><div class="photo-placeholder">YOUR PHOTO 01</div><figcaption>A moment to remember</figcaption></figure>
-        <figure class="polaroid tilt-right"><div class="photo-placeholder">YOUR PHOTO 02</div><figcaption>Somewhere in time</figcaption></figure>
-        <figure class="polaroid tilt-small"><div class="photo-placeholder">YOUR PHOTO 03</div><figcaption>A little happiness</figcaption></figure>
-        <figure class="polaroid tilt-left"><div class="photo-placeholder">YOUR PHOTO 04</div><figcaption>One for the memories</figcaption></figure>
-        <figure class="polaroid tilt-right"><div class="photo-placeholder">YOUR PHOTO 05</div><figcaption>Just because</figcaption></figure>
-        <figure class="polaroid tilt-small"><div class="photo-placeholder">YOUR PHOTO 06</div><figcaption>Stay golden</figcaption></figure>
-      </div>
-      <p class="final-line">Some moments deserve to stay forever.</p>
-      <button class="quiet-btn restart-btn" id="restart-btn">↶ Read it again</button>
-      <p class="gallery-hint">Replace the sample frames with your photos in <code>assets/photos/</code>. See README for instructions.</p>
-    </section>
   </main>
-  <nav class="story-nav" aria-label="Story navigation">
-    <button id="prev-btn" aria-label="Previous page" disabled>←</button>
-    <div class="dots" id="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-    <button id="next-btn" aria-label="Next page">→</button>
-  </nav>
+
+  <audio id="music" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+
   <script src="script.js"></script>
+
 </body>
-</html>
+</html>  
