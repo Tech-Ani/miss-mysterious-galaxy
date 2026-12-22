@@ -1,4 +1,4 @@
-  * {
+ * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -56,6 +56,13 @@ header {
 .page.active {
   display: flex;
   animation: fadeIn 1s ease;
+}
+
+#page4 {
+  width: min(100%, 1400px);
+  max-width: none;
+  justify-content: flex-start;
+  padding-top: 105px;
 }
 
 @keyframes fadeIn {
@@ -121,10 +128,10 @@ button:hover {
 }
 
 #solar-system {
-  width: min(100%, 1920px);
-  height: min(72vh, 1080px);
-  min-height: 520px;
-  margin: 25px auto;
+  width: 100%;
+  height: min(60vh, 720px);
+  min-height: 430px;
+  margin: 8px auto 18px;
   overflow: hidden;
   border-radius: 16px;
   background: transparent;
@@ -170,7 +177,12 @@ button:hover {
   }
 
   #solar-system {
-    height: 350px;
+    height: 340px;
+    min-height: 340px;
+  }
+
+  #page4 {
+    padding-top: 90px;
   }
 }
  
