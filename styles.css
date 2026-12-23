@@ -61,8 +61,8 @@ header {
 #page4 {
   width: min(100%, 1400px);
   max-width: none;
-  justify-content: flex-start;
-  padding-top: 105px;
+justify-content: center;
+  padding: 105px 25px 50px;
 }
 
 @keyframes fadeIn {
